@@ -2,11 +2,18 @@
 # Builds build/TmuxIsland.app (menu bar agent, no Dock icon).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swift build -c release
+# UNIVERSAL=1 builds one binary for Apple Silicon and Intel (used by package.sh); the default is the native architecture.
+if [ "${UNIVERSAL:-0}" = "1" ]; then
+  swift build -c release --arch arm64 --arch x86_64
+  bin="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/TmuxIsland"
+else
+  swift build -c release
+  bin=".build/release/TmuxIsland"
+fi
 version="$(cat VERSION 2>/dev/null || echo 0.0.0)"
 app="build/TmuxIsland.app"
 rm -rf "$app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-cp .build/release/TmuxIsland "$app/Contents/MacOS/TmuxIsland"
+cp "$bin" "$app/Contents/MacOS/TmuxIsland"
 # Translations (Localization/<language>.lproj): macOS picks the one matching the system language.
 cp -R Localization/*.lproj "$app/Contents/Resources/"
 cat > "$app/Contents/Info.plist" <<PLIST
