@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-01
+
+### Changed
+- Releases are now a universal binary (Apple Silicon and Intel). `scripts/package.sh` builds both architectures and
+  checks that both are present. The Intel half has been run under Rosetta only, not on a real Intel Mac.
+
 ## [1.1.3] - 2026-11-26
 
 ### Fixed

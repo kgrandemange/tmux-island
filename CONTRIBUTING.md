@@ -5,7 +5,7 @@ Bug reports, ideas and pull requests are welcome.
 
 ## Build and run
 
-Requirements: macOS 14+ on Apple Silicon, the Xcode command line tools (`xcode-select --install`), tmux 3.x.
+Requirements: macOS 14+ (Apple Silicon or Intel), the Xcode command line tools (`xcode-select --install`), tmux 3.x.
 
 ```bash
 swift build -c release           # build

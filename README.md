@@ -123,7 +123,7 @@ When you click an agent, the app brings the terminal forward and selects the rig
 
 ## Installation
 
-Requirements: **macOS 14 or later on Apple Silicon (M1 or newer)**, tmux 3.x. Intel Macs are not supported for now.
+Requirements: **macOS 14 or later (Apple Silicon or Intel)**, tmux 3.x. The Intel part of the universal build has only been checked under Rosetta, not on a real Intel Mac: reports are welcome.
 
 ### Homebrew (recommended)
 
@@ -146,13 +146,13 @@ Update with `brew upgrade --cask tmuxisland`.
 To verify the download: `shasum -a 256 TmuxIsland.zip` must match the checksum published with the
 [release](https://github.com/kgrandemange/tmux-island/releases).
 
-### Why the first-launch warning, and why Apple Silicon only?
+### Why the first-launch warning, and what about Intel?
 
 - **Notarization.** For macOS to open an app without any prompt, Apple requires it to be *notarized*, which needs a paid
   developer account (99 USD a year). TmuxIsland is a free tool, so I don't pay for that: the app is signed "ad hoc" and
   macOS asks for confirmation once. The code contains no networking calls, and the SHA-256 lets you check your download.
-- **Apple Silicon only.** The app is built for arm64 (M1 and later). Supporting Intel would need a universal build; it
-  isn't planned for now.
+- **Intel.** Since 1.2.0 the app is a universal binary (arm64 and x86_64). I have no Intel Mac, so that half has only been
+  run under Rosetta: if something breaks on an Intel Mac, please open an issue.
 
 ### From source
 

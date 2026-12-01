@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    # Apple Silicon runner: the app targets arm64 only.
+    # Apple Silicon runner: tests run on arm64; releases are universal (arm64 + x86_64).
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7

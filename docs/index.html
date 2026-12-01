@@ -61,7 +61,7 @@
     <a class="btn" href="#install" data-en="Other ways to install">Autres façons d'installer</a>
     <a class="btn" href="https://github.com/kgrandemange/tmux-island" rel="noopener" data-en="View source on GitHub">Voir le code sur GitHub</a>
   </div>
-  <p class="meta" data-en="macOS 14+ · Apple Silicon · tmux 3.x · free · MIT license · everything stays on your Mac">macOS 14+ · Apple Silicon · tmux 3.x · gratuit · licence MIT · tout reste sur ton Mac</p>
+  <p class="meta" data-en="macOS 14+ · Apple Silicon &amp; Intel · tmux 3.x · free · MIT license · everything stays on your Mac">macOS 14+ · Apple Silicon · tmux 3.x · gratuit · licence MIT · tout reste sur ton Mac</p>
 
   <!-- Vidéo de démonstration (scène : docs/video.html) -->
   <figure class="video-frame">
@@ -226,7 +226,7 @@
     <div class="install" style="margin-top:22px">
       <ul class="card reqs reveal">
         <li data-en="<b>macOS 14</b> or later (a notch is optional: without one, it's a pill)"><b>macOS 14</b> ou plus récent (la notch est facultative : sans elle, c'est une pilule)</li>
-        <li data-en="<b>Apple Silicon</b> (M1 or later). Intel Macs aren't supported for now."><b>Apple Silicon</b> (M1 et suivants). Les Mac Intel ne sont pas pris en charge pour l'instant.</li>
+        <li data-en="<b>Apple Silicon or Intel.</b> The Intel build is new and only checked under Rosetta so far: tell me if it breaks."><b>Apple Silicon ou Intel.</b> La version Intel est récente et n'a été vérifiée que sous Rosetta : dis-moi si ça casse.</li>
         <li data-en="<b>tmux 3.x</b>"><b>tmux 3.x</b></li>
         <li data-en="<b>No account, no network.</b> Optional hooks for Claude Code and Codex."><b>Aucun compte, aucun réseau.</b> Hooks facultatifs pour Claude Code et Codex.</li>
       </ul>
@@ -265,8 +265,8 @@
         <p data-en="No. TmuxIsland is an island bar: a floating bar centered at the top of your screen. On a Mac with a notch it blends into it; on any other screen it's a pill. With several displays, an option makes it follow your cursor.">Non. TmuxIsland est une island bar : une barre flottante centrée en haut de l'écran. Sur un Mac avec notch elle s'y fond ; sur n'importe quel autre écran, c'est une pilule. Avec plusieurs écrans, une option la fait suivre ton curseur.</p></details>
       <details><summary data-en="Why does macOS block the app the first time?">Pourquoi macOS bloque l'app la première fois ?</summary>
         <p data-en="Because it isn't notarized by Apple (that needs a paid developer account, and this tool is free). Confirm once with right-click › Open, or install it with Homebrew, which handles it for you. Then it opens normally.">Parce qu'elle n'est pas notarisée par Apple (il faut un compte développeur payant, et cet outil est gratuit). Confirme une fois avec clic droit › Ouvrir, ou installe-la avec Homebrew, qui s'en occupe. Ensuite elle s'ouvre normalement.</p></details>
-      <details><summary data-en="Why Apple Silicon only?">Pourquoi seulement Apple Silicon ?</summary>
-        <p data-en="The app is built for M1 and later chips. Intel Macs aren't supported for now.">L'app est compilée pour les puces M1 et suivantes. Les Mac Intel ne sont pas pris en charge pour l'instant.</p></details>
+      <details><summary data-en="Does it run on Intel Macs?">Ça marche sur les Mac Intel ?</summary>
+        <p data-en="Yes, since 1.2.0 the app is a universal binary. I have no Intel Mac, so that half has only been run under Rosetta: please open an issue if something breaks.">Oui, depuis la 1.2.0 l'app est un binaire universel. Je n'ai pas de Mac Intel, cette moitié n'a été lancée que sous Rosetta : ouvre une issue si quelque chose casse.</p></details>
       <details><summary data-en="Can I trust this app?">Puis-je faire confiance à cette app ?</summary>
         <p data-en="You don't have to take my word for it: the whole source is on GitHub under the MIT license, the app contains no networking code (a firewall like Little Snitch or LuLu will show it never connects anywhere), releases are built from the tagged source by GitHub Actions, and each one comes with a SHA-256 you can verify.">Tu n'as pas à me croire sur parole : tout le code est sur GitHub sous licence MIT, l'app ne contient aucun code réseau (un pare-feu applicatif comme Little Snitch ou LuLu montrera qu'elle ne se connecte nulle part), les versions sont compilées depuis le code étiqueté par GitHub Actions, et chacune est livrée avec une empreinte SHA-256 vérifiable.</p></details>
       <details><summary data-en="It was closed source at first. Why open it?">Le code était fermé au début. Pourquoi l'ouvrir ?</summary>
