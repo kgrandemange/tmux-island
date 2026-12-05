@@ -397,3 +397,85 @@ final class BackgroundStateTests: XCTestCase {
         XCTAssertNil(Screen.backgroundSummary(["nothing special", "❯ "]))
     }
 }
+
+/// Screens modelled on captures of real agents (Claude Code 2.1.x), anonymized: project paths, commands and
+/// conversation text are replaced by generic ones, the chrome around them (footer, rules, menus) is kept verbatim.
+/// When an agent changes its wording, add the new capture here instead of editing the old one.
+final class ScreenFixtureTests: XCTestCase {
+    override class func setUp() { L10n.resourceRoot = TestResources.localization }
+
+    private let rule = String(repeating: "─", count: 120)
+
+    /// Claude Code 2.1.x, mid-turn: spinner line, prompt box, footer ending in "esc to interrupt".
+    private var claudeWorking: [String] {
+        ["", "", "✢ Philosophizing… (13s · ↓ 1.0k tokens)", "                      ✔ Update installed · Restart to update",
+         rule, "❯ ", rule, "", "  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt"]
+    }
+
+    /// Claude Code 2.1.x, turn finished: "Worked for…" line, recap, empty prompt, footer with a background agent.
+    private var claudeDoneWithBackgroundAgent: [String] {
+        ["  Nothing was committed.", "", "✻ Worked for 59s · done 12:58 PM", "",
+         "※ recap: The goal was to improve the tab colors in the light theme, and it is done in two files. Next action: open the",
+         "  editor in the light theme to check the rendering. (turn off recaps in /config)", "",
+         rule, "❯ ", rule, "", "  ⏵⏵ bypass permissions on (shift+tab to cycle) · ← 1 agent"]
+    }
+
+    /// Claude Code 2.1.x, tool permission dialog (no box around it any more).
+    private var claudePermission: [String] {
+        ["● Bash(rm -rf build)", "  ⎿  Running…", "", rule, " Bash command", "", "   rm -rf build", "   Remove the build directory", "",
+         " Do you want to proceed?", " ❯ 1. Yes", "   2. Yes, and don't ask again for rm commands in /project", "   3. No, and tell Claude what to do differently (esc)", "",
+         " Esc to cancel · Tab to amend"]
+    }
+
+    /// Claude Code 2.1.x, after an Esc during a turn.
+    private var claudeInterrupted: [String] {
+        ["● Reading the files…", "  ⎿  Interrupted · What should Claude do instead?", "", rule, "❯ ", rule, "", "  ⏵⏵ bypass permissions on (shift+tab to cycle)"]
+    }
+
+    func testWorkingScreen() {
+        XCTAssertTrue(Screen.isWorking(claudeWorking))
+        XCTAssertFalse(Screen.isWaiting(claudeWorking))
+        XCTAssertFalse(Screen.isInterrupted(claudeWorking))
+        XCTAssertTrue(Screen.pendingOptions(claudeWorking).isEmpty)
+    }
+
+    func testFinishedTurnIsNeitherWorkingNorWaiting() {
+        let s = claudeDoneWithBackgroundAgent
+        XCTAssertFalse(Screen.isWorking(s))
+        XCTAssertFalse(Screen.isWaiting(s))
+        XCTAssertFalse(Screen.isInterrupted(s))
+        XCTAssertNil(Screen.backgroundSummary(s), "\"← 1 agent\" is not a counted background task")
+    }
+
+    func testPermissionDialogWithoutBox() {
+        let s = claudePermission
+        XCTAssertTrue(Screen.isWaiting(s))
+        XCTAssertFalse(Screen.isWorking(s))
+        let o = Screen.pendingOptions(s)
+        XCTAssertEqual(o.map(\.number), [1, 2, 3])
+        XCTAssertEqual(o.map(\.shortLabel), ["Yes", "Yes, always", "No"])
+        XCTAssertEqual(o.map(\.selected), [true, false, false])
+    }
+
+    func testPermissionDialogIsStillDetectedWithTrailingBlankLines() {
+        XCTAssertEqual(Screen.pendingOptions(claudePermission + ["", ""]).count, 3)
+    }
+
+    func testInterruptedScreen() {
+        XCTAssertTrue(Screen.isInterrupted(claudeInterrupted))
+        XCTAssertFalse(Screen.isWorking(claudeInterrupted))
+        XCTAssertFalse(Screen.isWaiting(claudeInterrupted))
+    }
+
+    func testBackgroundTasksFooter() {
+        let s = ["✻ Churned for 10m 53s · done 9:09 PM", "", rule, "❯ ", rule, "",
+                 "  ⏵⏵ bypass permissions on (shift+tab to cycle) · 2 background tasks · ↓ to manage"]
+        L10n.override = "en"; defer { L10n.override = nil }
+        XCTAssertEqual(Screen.backgroundSummary(s), "2 background tasks")
+        XCTAssertFalse(Screen.isWorking(s))
+    }
+
+    func testOldWordingStillMatches() {
+        XCTAssertTrue(Screen.isWorking(["✻ Thinking… (12s · ↑ 1k tokens · ctrl+c to interrupt)"]))
+    }
+}
