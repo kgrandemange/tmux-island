@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-05
+
 ### Fixed
 - Closing the island with the keyboard shortcut no longer makes it disappear until the next hover (seen on an external display).
 
