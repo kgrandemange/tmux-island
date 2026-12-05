@@ -5,6 +5,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-05
+
 ### Added
 - Crush, Qwen Code and GitHub Copilot CLI are now detected in tmux panes (by process, like the other non-Claude agents).
 
