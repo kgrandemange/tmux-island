@@ -54,7 +54,7 @@ struct ProcessTable {
 
     private static let names: [String: String] = [
         "claude": "claude", "codex": "codex", "gemini": "gemini", "opencode": "opencode",
-        "aider": "aider", "amp": "amp", "cursor-agent": "cursor", "goose": "goose",
+        "aider": "aider", "amp": "amp", "cursor-agent": "cursor", "goose": "goose", "crush": "crush",
     ]
 
     static func agentKind(of cmdline: String) -> String? {
@@ -62,6 +62,8 @@ struct ProcessTable {
         if lower.contains("claude-code") { return "claude" }
         if lower.contains("@openai/codex") { return "codex" }
         if lower.contains("gemini-cli") { return "gemini" }
+        if lower.contains("@qwen-code/qwen-code") { return "qwen" }
+        if lower.contains("@github/copilot") { return "copilot" }
         for token in cmdline.split(separator: " ").prefix(3) {
             let base = (String(token) as NSString).lastPathComponent.lowercased()
             if let kind = names[base] { return kind }

@@ -170,6 +170,9 @@ final class AgentDetectionTests: XCTestCase {
         XCTAssertEqual(ProcessTable.agentKind(of: "/opt/homebrew/bin/codex"), "codex")
         XCTAssertEqual(ProcessTable.agentKind(of: "node /x/node_modules/@anthropic-ai/claude-code/cli.js"), "claude")
         XCTAssertEqual(ProcessTable.agentKind(of: "node /x/@openai/codex/bin/codex.js"), "codex")
+        XCTAssertEqual(ProcessTable.agentKind(of: "/opt/homebrew/bin/crush"), "crush")
+        XCTAssertEqual(ProcessTable.agentKind(of: "node /x/node_modules/@qwen-code/qwen-code/cli.js"), "qwen")
+        XCTAssertEqual(ProcessTable.agentKind(of: "node /x/node_modules/@github/copilot/index.js"), "copilot")
         XCTAssertNil(ProcessTable.agentKind(of: "/bin/zsh -l"))
         XCTAssertNil(ProcessTable.agentKind(of: "vim claude-notes.md"))
     }

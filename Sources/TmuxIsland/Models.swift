@@ -82,6 +82,8 @@ struct Agent: Identifiable, Equatable {
         case "opencode": return "OpenCode"
         case "aider": return "Aider"
         case "cursor": return "Cursor"
+        case "qwen": return "Qwen Code"
+        case "copilot": return "Copilot"
         default: return kind.capitalized
         }
     }

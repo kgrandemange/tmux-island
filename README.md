@@ -213,7 +213,7 @@ In order of reliability:
    "running", and raises no "done" alert until the agent really finishes.
 2. **Hooks** (if installed): `UserPromptSubmit`, `Notification`, `Stop`…
 3. **The pane's screen**: `esc to interrupt` (running), `Do you want to…` (waiting), `Interrupted` (interrupted: no
-   alert). This is also how Codex, Gemini CLI, OpenCode, Aider, Amp, Cursor Agent or Goose are tracked.
+   alert). This is also how Codex, Gemini CLI, OpenCode, Aider, Amp, Cursor Agent, Goose, Crush, Qwen Code or Copilot CLI are tracked.
 
 A manual interruption (`Esc`) is never reported as a finished task.
 
