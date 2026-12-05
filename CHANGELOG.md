@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Closing the island with the keyboard shortcut no longer makes it disappear until the next hover (seen on an external display).
+
 ## [1.2.0] - 2026-12-01
 
 ### Changed
