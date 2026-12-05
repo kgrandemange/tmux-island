@@ -192,9 +192,9 @@ final class IslandController: NSObject {
     private func restoreFocus() {
         defer { appBeforeKey = nil }
         guard panel.isKeyWindow else { return }
-        // Ordering the panel out hands the key status back to the previous window; then bring it back on screen.
-        panel.orderOut(nil)
-        panel.orderFrontRegardless()
+        // Resign the key status, then reactivate the previous app. Ordering the panel out and back in here used to
+        // leave it off screen (it vanished until the next hover) when the island sits on an external display.
+        panel.resignKey()
         appBeforeKey?.activate()
     }
 
