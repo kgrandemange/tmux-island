@@ -5,6 +5,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Crush, Qwen Code and GitHub Copilot CLI are now detected in tmux panes (by process, like the other non-Claude agents).
+
 ## [1.2.1] - 2026-12-05
 
 ### Fixed
